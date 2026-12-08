@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NL to SQL Converter</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Free Natural Language to SQL converter. Upload your database and query using plain English easily.">
+    <meta name="keywords" content="nl to sql converter, natural language to sql by aashritha, ai sql generator, query database with english">
+    <meta name="author" content="Aashritha">
+    <meta property="og:title" content="NL to SQL Converter">
+    <meta property="og:description" content="Translate everyday English into SQL queries instantly using AI.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Natural Language to <span>SQL</span></h1>
+            <p>Enter your question in plain English and let AI generate and execute the SQL query for you. (e.g. "Show students with marks greater than 80")</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-group">
+                <input type="file" id="csvFileInput" accept=".csv, .xlsx, .xls" title="Upload a CSV or Excel dataset" />
+                <button id="uploadBtn" class="upload-btn">Upload Dataset (CSV/Excel)</button>
+            </div>
+            <div id="uploadStatus" class="hidden status-msg"></div>
+        </div>
+
+        <div class="query-section">
+            <div class="dataset-switcher">
+                <label for="datasetSelector">Current Dataset:</label>
+                <select id="datasetSelector">
+                    <option value="students">students</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <input type="text" id="nlQuery" placeholder="Ask a question about the students..." autocomplete="off" />
+                <button id="submitBtn">Translate & Run</button>
+                <button id="viewAllBtn" class="secondary-btn">View All Data</button>
+            </div>
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <span>Processing with AI...</span>
+            </div>
+            <div id="error" class="hidden error-msg"></div>
+        </div>
+
+        <div class="results-section hidden" id="resultsSection">
+            <div class="sql-output">
+                <h3>Generated SQL Query</h3>
+                <pre><code id="sqlCode"></code></pre>
+            </div>
+            
+            <div class="table-container fade-in">
+                <div class="table-header">
+                    <h3>Query Results</h3>
+                    <span id="rowCount" class="row-count hidden"></span>
+                </div>
+                <table id="resultsTable">
+                    <thead>
+                        <tr id="tableHeadRow"></tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+                <div id="noResults" class="hidden">No results found for this query.</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
